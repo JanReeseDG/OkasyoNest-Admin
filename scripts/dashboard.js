@@ -132,7 +132,7 @@ function vDash() {
      .map(
        (r) =>
          `<div class="ev"><div style="flex:1;min-width:0"><div class="name">${esc(r.name)}</div>
-           <div class="muted">${fmt(r.date)} · ${r.pay} deposit${r.pay === "Cash" ? " (48-hr hold)" : ""}</div></div>
+           <div class="muted">${fmt(r.date)} · ${r.pay} payment${r.pay === "Cash" ? " (48-hr hold)" : ""}</div></div>
            <button class="btn sm dark" onclick="openRes(${r.id})">Review</button></div>`,
      )
      .join("") || '<p class="muted">All caught up. No pending reservations.</p>'
@@ -207,7 +207,7 @@ function openRes(id) {
   $("#dlg").innerHTML =
     `<div class="dlg"><span class="pill ${r.status}">${r.status}</span><h2>${esc(r.name)}</h2>
       <div class="muted">Reservation #${r.id} · ${r.contact}</div>
- <div class="kv"><div>Event</div><div>${r.type}</div><div>Hall</div><div>${HALLS[r.hall].n}</div><div>Date &amp; slot</div><div>${fmt(r.date)} · ${r.slot}</div><div>Guests</div><div>${r.guests} of ${HALLS[r.hall].cap} max</div><div>Catering</div><div>${TIERS[r.tier].n} (${peso(TIERS[r.tier].rate)}/head)</div><div>Promo</div><div>${p ? p.n : "None"} (−${pct(r.promo)}%)</div><div>Net total</div><div>${peso(net(r))}</div><div>Payment</div><div>${r.pay}${r.ref ? " · " + r.ref : ""}</div><div>Deposit</div><div>${peso(DEPOSIT)} to lock the date</div><div>Notes</div><div>${esc(r.notes) || "None"}</div></div>
+ <div class="kv"><div>Event</div><div>${r.type}</div><div>Hall</div><div>${HALLS[r.hall].n}</div><div>Date &amp; slot</div><div>${fmt(r.date)} · ${r.slot}</div><div>Guests</div><div>${r.guests} of ${HALLS[r.hall].cap} max</div><div>Catering</div><div>${TIERS[r.tier].n} (${peso(TIERS[r.tier].rate)}/head)</div><div>Promo</div><div>${p ? p.n : "None"} (−${pct(r.promo)}%)</div><div>Net total</div><div>${peso(net(r))}</div><div>Payment</div><div>${r.pay}${r.ref ? " · " + r.ref : ""}</div><div>Notes</div><div>${esc(r.notes) || "None"}</div></div>
  ${r.guests > HALLS[r.hall].cap ? '<p style="color:var(--red);font-weight:600">Guest count is over the hall’s capacity.</p>' : ""}
  <div class="acts"><button class="btn" onclick="dlg.close()">Close</button>${r.status !== "Cancelled" ? `<button class="btn" onclick="setS(${id},'Cancelled')">Cancel booking</button>` : ""}${r.status !== "Confirmed" ? `<button class="btn dark" onclick="setS(${id},'Confirmed')">Confirm reservation</button>` : ""}</div></div>`;
   $("#dlg").showModal();
