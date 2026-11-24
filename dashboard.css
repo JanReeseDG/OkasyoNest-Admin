@@ -1,0 +1,1078 @@
+/* ---------- 1. COLORS AND THEME ---------- */
+/* Brand colors, used everywhere as var(--name) */
+:root {
+  --brown: #6b3414;
+  --ink: #1a100b;
+  --gold: #d4a84b;
+  --cream: #fff8e7;
+  --butter: #f9e29a;
+  --card: #f7f7da;
+  --copper: #b87333;
+  --green: #2f7d46;
+  --red: #9c2f20;
+  --line: rgba(107, 52, 20, 0.25);
+  --text: #1a100b;
+  --muted: #6f5a48;
+  --bg: #fff8e7;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* Dark mode: follows the device setting automatically */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #241710;
+    --card: #33231a;
+    --text: #fff3d6;
+    --muted: #c7ae8f;
+    --line: rgba(212, 168, 75, 0.25);
+    --green: #7fcf93;
+    --red: #f08a78;
+  }
+}
+/* Dark mode forced by data-theme="dark" on the <html> tag */
+:root[data-theme="dark"] {
+  --bg: #241710;
+  --card: #33231a;
+  --text: #fff3d6;
+  --muted: #c7ae8f;
+  --line: rgba(212, 168, 75, 0.25);
+  --green: #7fcf93;
+  --red: #f08a78;
+}
+/* ---------- 2. BASE STYLES ---------- */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    14px/1.5 Montserrat,
+    system-ui,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+}
+h1,
+h2,
+h3 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  margin: 0;
+}
+/* ---------- 3. SIDEBAR AND MENU ---------- */
+/* Dark sidebar on the left, sticks while scrolling */
+aside {
+  width: 236px;
+  background: var(--ink);
+  color: #f3e6c8;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex: none;
+}
+/* Brand name and "ADMIN PORTAL" label */
+.brand {
+  font-family: "DM Serif Display", serif;
+  font-size: 26px;
+  color: #fff;
+  padding: 0 8px;
+}
+.brand b {
+  color: var(--gold);
+  font-weight: 400;
+}
+.sub {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 0 8px 18px;
+  border-bottom: 1px solid rgba(212, 168, 75, 0.3);
+  margin-bottom: 10px;
+}
+/* Menu links; the open page gets the .on style, and em is the pending count badge */
+nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #e9d9b6;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+nav a:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+nav a.on {
+  background: var(--brown);
+  color: #fff;
+  box-shadow: inset 3px 0 var(--gold);
+}
+nav a em {
+  font-style: normal;
+  background: var(--gold);
+  color: var(--ink);
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 8px;
+}
+/* Office hours text at the bottom of the sidebar */
+.who {
+  margin-top: auto;
+  font-size: 12px;
+  color: #c9b88f;
+  padding: 12px 8px 0;
+  border-top: 1px solid rgba(212, 168, 75, 0.3);
+}
+/* ---------- 4. PAGE LAYOUT, BUTTONS, STAT CARDS, PANELS ---------- */
+/* Main content area and the page title bar */
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 34px 48px;
+  max-width: 1240px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  border-bottom: 2px solid var(--brown);
+  padding-bottom: 14px;
+}
+.top h1 {
+  font-size: 34px;
+  line-height: 1.1;
+}
+.top p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+/* Buttons: .gold = main action, .dark = confirm, .sm = small */
+.btn {
+  font:
+    600 13px Montserrat,
+    sans-serif;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--text);
+  border-radius: 99px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.btn.gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+.btn.dark {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: #fff;
+}
+.btn.sm {
+  padding: 4px 12px;
+  font-size: 12px;
+}
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+/* Four stat cards at the top of the dashboard */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+.stat:nth-child(2) {
+  background: var(--ink);
+  color: #fff3d6;
+  border-color: var(--ink);
+}
+.stat:nth-child(2) small {
+  color: var(--gold);
+}
+.stat small {
+  color: var(--muted);
+  font-weight: 600;
+}
+.stat strong {
+  display: block;
+  font:
+    400 30px "DM Serif Display",
+    serif;
+  margin-top: 2px;
+}
+/* Two-column layout and white cards (panels) */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 20px;
+  min-width: 0;
+}
+.panel h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.tbl {
+  overflow-x: auto;
+}
+/* ---------- 5. TABLE, STATUS PILLS, EVENT LIST ---------- */
+/* Reservations table (scrolls sideways on small screens) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+tbody tr.row {
+  cursor: pointer;
+}
+tbody tr.row:hover {
+  background: rgba(212, 168, 75, 0.15);
+}
+/* Status pills: Pending = yellow, Confirmed = green, Cancelled = red */
+.pill {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 2px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid;
+}
+.Pending {
+  background: var(--butter);
+  border-color: var(--copper);
+  color: #6b3414;
+}
+.Confirmed {
+  background: #dcf3df;
+  border-color: #3e9b55;
+  color: #1f5e32;
+}
+.Cancelled {
+  background: #f5d9d3;
+  border-color: #9c2f20;
+  color: #7a2216;
+}
+.pill.Pending,
+.pill.Confirmed,
+.pill.Cancelled {
+    .pill.Pending,
+.pill.Confirmed,
+.pill.Cancelled {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+}
+.muted {
+  color: var(--muted);
+}
+.name {
+  font-weight: 600;
+}
+/* "Next events" list with the small date badge (.dt) */
+.ev {
+  display: flex;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+.ev:last-child {
+  border: 0;
+}
+.dt {
+  flex: none;
+  width: 52px;
+  text-align: center;
+  background: var(--brown);
+  color: #fff;
+  border-radius: 12px;
+  padding: 5px 0;
+  line-height: 1.1;
+}
+.dt b {
+  display: block;
+  font:
+    400 22px "DM Serif Display",
+    serif;
+}
+.dt span {
+  font-size: 10px;
+  color: var(--butter);
+}
+/* ---------- 6. SEARCH BAR, CHIPS, CALENDAR ---------- */
+/* Search box, dropdowns and the status filter chips */
+.bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+input,
+select {
+  font:
+    500 13px Montserrat,
+    sans-serif;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+}
+.chips button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font: 600 12px Montserrat;
+  cursor: pointer;
+}
+.chips button.on {
+  background: var(--brown);
+  color: #fff;
+  border-color: var(--brown);
+}
+/* Hall calendar: 7 columns, one box per day */
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.cal .h {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+.day {
+  min-height: 78px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 5px;
+  background: var(--bg);
+  font-size: 12px;
+  overflow: hidden;
+}
+.day.off {
+  opacity: 0.35;
+}
+.day.today {
+  border: 2px solid var(--gold);
+}
+.day b {
+  font-weight: 600;
+}
+.chip {
+  display: block;
+  margin-top: 3px;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip.Confirmed {
+  background: var(--gold);
+  color: var(--ink);
+}
+.chip.Pending {
+  background: transparent;
+  border: 1px dashed var(--copper);
+  color: var(--copper);
+}
+/* ---------- 7. RATES CARDS, SWITCHES, DIALOG, FORMS, TOAST ---------- */
+/* Rate cards for halls and catering */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.rc {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rc:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 28px rgba(107, 52, 20, 0.20);
+}
+.rc.pop {
+  background: var(--ink);
+  color: #fff3d6;
+}
+.rc.pop .muted {
+  color: #c9b88f;
+}
+.rc h3 {
+  font-size: 19px;
+}
+.money {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.money input {
+  width: 110px;
+}
+/* Promotions rows with on/off switch */
+.promo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.promo:last-child {
+  border: 0;
+}
+.promo > div {
+  flex: 1;
+}
+.sw {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: none;
+}
+.sw input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+.sw i {
+  position: absolute;
+  inset: 0;
+  background: #b9a98f;
+  border-radius: 99px;
+  transition: 0.2s;
+}
+.sw i::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.2s;
+}
+.sw input:checked + i {
+  background: var(--green);
+}
+.sw input:checked + i::after {
+  transform: translateX(18px);
+}
+/* Pop-up window (booking details and walk-in form) */
+dialog {
+  border: 0;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+  padding: 0;
+  width: min(520px, 94vw);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+dialog::backdrop {
+  background: rgba(26, 16, 11, 0.6);
+}
+.dlg {
+  padding: 26px;
+}
+.dlg h2 {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+.kv {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 6px 12px;
+  margin: 14px 0;
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 14px;
+}
+.kv div:nth-child(odd) {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.kv div:nth-child(even) {
+  font-weight: 600;
+}
+/* Form fields inside the pop-up */
+.fl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.fl label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fl .w {
+  grid-column: 1/-1;
+}
+.acts {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+/* Toast message at the bottom of the screen */
+#toast {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+  background: var(--ink);
+  color: var(--gold);
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-weight: 600;
+  opacity: 0;
+  transition: 0.25s;
+  pointer-events: none;
+  z-index: 9;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+/* ---------- 8. MOBILE LAYOUT ---------- */
+/* Under 900px wide: sidebar becomes a top bar, grids become single column */
+@media (max-width: 900px) {
+  body {
+    flex-direction: column;
+  }
+  aside {
+    width: 100%;
+    height: auto;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px;
+  }
+  .sub,
+  .who {
+    display: none;
+  }
+  .brand {
+    flex: 1 0 100%;
+  }
+  nav {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    width: 100%;
+  }
+  nav a {
+    white-space: nowrap;
+    gap: 8px;
+  }
+  main {
+    padding: 20px 14px 40px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid2,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .day {
+    min-height: 56px;
+  }
+  .chip {
+    font-size: 0;
+    height: 6px;
+    padding: 0;
+  }
+}
+/* Turn off animations for people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+/* ---------- 9. EXTRA POLISH ---------- */
+/* These rules come after the basics and refine them (gradients, glow, shadows) */
+/* Page background glow */
+body {
+  background:
+    radial-gradient(900px 500px at 100% -10%, rgba(212, 168, 75, 0.28), transparent 60%),
+    radial-gradient(700px 500px at 0 110%, rgba(184, 115, 51, 0.18), transparent 60%), var(--bg);
+}
+/* Sidebar gradient */
+aside {
+  background: linear-gradient(180deg, #2c180d 0%, #1a100b 55%, #120a06 100%);
+  border-right: 1px solid rgba(212, 168, 75, 0.4);
+}
+aside::before {
+  content: "";
+  width: 52px;
+  height: 52px;
+  margin: 0 8px 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M4 28 24 8l20 20' fill='none' stroke='%23D4A84B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 26v14h24V26' fill='none' stroke='%23D4A84B' stroke-width='3'/%3E%3Cpath d='M20 40V30h8v10' fill='%23D4A84B'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  filter: drop-shadow(0 0 10px rgba(212, 168, 75, 0.6));
+}
+.brand {
+  text-shadow: 0 0 18px rgba(212, 168, 75, 0.35);
+}
+nav a {
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+nav a:hover {
+  transform: translateX(3px);
+}
+nav a.on {
+  background: linear-gradient(90deg, #9a5524, #6b3414);
+  box-shadow:
+    inset 3px 0 var(--gold),
+    0 8px 20px -8px rgba(212, 168, 75, 0.55);
+}
+/* Hero banner at the top of the dashboard */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 40px 44px;
+  margin-bottom: 22px;
+  color: #fff3d6;
+  border: 1px solid rgba(212, 168, 75, 0.5);
+  box-shadow: 0 22px 44px -20px rgba(107, 52, 20, 0.8);
+  animation: rise 0.7s ease both;
+  background:
+    radial-gradient(circle at 80% 28%, rgba(232, 194, 106, 0.75), transparent 7%),
+    radial-gradient(circle at 68% 72%, rgba(249, 226, 154, 0.5), transparent 6%),
+    radial-gradient(circle at 93% 72%, rgba(212, 168, 75, 0.6), transparent 5%),
+    radial-gradient(circle at 58% 22%, rgba(249, 226, 154, 0.45), transparent 4%),
+    radial-gradient(circle at 88% 8%, rgba(249, 226, 154, 0.4), transparent 4%),
+    radial-gradient(620px 320px at 85% 40%, rgba(212, 168, 75, 0.3), transparent 70%),
+    linear-gradient(120deg, #1a100b, #4a2410 55%, #6b3414);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 36px;
+  bottom: -26px;
+  width: 250px;
+  height: 200px;
+  opacity: 0.22;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M4 28 24 8l20 20' fill='none' stroke='%23F9E29A' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 26v14h24V26' fill='none' stroke='%23F9E29A' stroke-width='1.4'/%3E%3Cpath d='M20 40V30h8v10' fill='none' stroke='%23F9E29A' stroke-width='1.4'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.04;
+  color: #fff;
+  max-width: 14ch;
+}
+.hero h1 i {
+  color: var(--gold);
+}
+.hero p {
+  max-width: 46ch;
+  margin: 12px 0 22px;
+  color: #ecdcb8;
+  font-size: 15px;
+}
+.hb {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+.btn.ghost {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.btn.ghost:hover {
+  background: rgba(212, 168, 75, 0.15);
+}
+.btn.hover {
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn.gold:hover{
+  background: linear-gradient(135deg, #ebc873, #d4a84b);
+  box-shadow: 0 8px 18px -8px rgba(212, 168, 75, 0.9);
+}
+.top {
+  border-bottom: 3px solid;
+  border-image: linear-gradient(90deg, var(--brown), var(--gold), transparent) 1;
+}
+.stat {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 26px -16px rgba(107, 52, 20, 0.6);
+  transition: transform 0.2s;
+}
+.stat {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 26px -16px rgba(107, 52, 20, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 30px -12px rgba(107, 52, 20, 0.4);
+}
+.stat strong {
+  font-size: 34px;
+}
+.stat::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold) center/20px no-repeat;
+}
+.stat:nth-child(1) {
+  background: linear-gradient(145deg, #fbe9a8, #efc768);
+  border: 0;
+  color: #1a100b;
+}
+.stat:nth-child(1) small {
+  color: #6b3414;
+}
+.stat:nth-child(2) {
+  background: linear-gradient(145deg, #1a100b, #3d2212);
+}
+.stat:nth-child(3) {
+  background: linear-gradient(145deg, #c98038, #8a4a1e);
+  color: #fff;
+  border: 0;
+}
+.stat:nth-child(3) small {
+  color: #f9e29a;
+}
+.stat:nth-child(4) {
+  background: var(--card);
+  border: 2px solid var(--gold);
+}
+.stat:nth-child(1)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A100B' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+}
+.stat:nth-child(2)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A100B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+.stat:nth-child(3)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext x='12' y='18' font-size='17' font-weight='700' text-anchor='middle' fill='%231A100B'%3E₱%3C/text%3E%3C/svg%3E");
+}
+.stat:nth-child(4)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A100B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 8l12-3v3'/%3E%3C/svg%3E");
+}
+/* Panel top gold line, date badge and event hover */
+.panel {
+  position: relative;
+  box-shadow: 0 16px 32px -22px rgba(107, 52, 20, 0.7);
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--gold), var(--copper), transparent);
+}
+.dt {
+  background: linear-gradient(160deg, #9a5524, #4a2410);
+  border: 1px solid var(--gold);
+  box-shadow: 0 6px 14px -8px rgba(26, 16, 11, 0.8);
+}
+.ev {
+  transition: padding 0.2s;
+}
+.ev:hover {
+  padding-left: 6px;
+}
+/* Hall occupancy bars on the dashboard */
+.occ {
+  display: grid;
+  grid-template-columns: 240px 1fr 28px;
+  gap: 14px;
+  align-items: center;
+  margin: 12px 0;
+}
+.track {
+  height: 12px;
+  border-radius: 99px;
+  background: rgba(107, 52, 20, 0.16);
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--copper), var(--gold));
+}
+/* Rate cards with the gold top strip */
+.rc {
+  position: relative;
+  overflow: hidden;
+  padding-top: 22px;
+  box-shadow: 0 10px 24px -18px rgba(107, 52, 20, 0.8);
+}
+.rc::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: linear-gradient(90deg, var(--brown), var(--gold));
+}
+.rc.pop {
+  background: linear-gradient(150deg, #1a100b, #3d2212);
+}
+.rc.pop h3 {
+  color: var(--gold);
+}
+/* Calendar day hover, today highlight, confirmed chip */
+.day {
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.day:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -10px rgba(107, 52, 20, 0.8);
+}
+.day.today {
+  background: rgba(212, 168, 75, 0.2);
+}
+.chip.Confirmed {
+  background: linear-gradient(90deg, #e8c26a, #d4a84b);
+}
+.pill {
+  box-shadow: 0 2px 6px -3px rgba(0, 0, 0, 0.4);
+}
+/* Hero fade-in animation */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    padding: 28px 22px;
+  }
+  .occ {
+    grid-template-columns: 1fr 90px 24px;
+  }
+  aside::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
+  .stat:hover,
+  .day:hover,
+  nav a:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
+aside::before {
+  display: none;
+}
+/* Logo in the sidebar */
+.logo {
+  display: block;
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  margin: 2px auto 8px;
+  filter: drop-shadow(0 0 16px rgba(212, 168, 75, 0.35));
+}
+.sub {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-align: center;
+  padding: 0 0 16px;
+}
+@media (max-width: 900px) {
+  .logo {
+    max-width: 120px;
+    margin: 0 8px 0 0;
+  }
+  .sub {
+    display: none;
+  }
+}
+/* ---------- 10. SIDEBAR ACCOUNT BLOCK (name + sign out) ---------- */
+/* "Signed in as" name and Sign out button above the office hours */
+.acct {
+  margin-top: auto;
+  padding: 12px 8px 0;
+  border-top: 1px solid rgba(212, 168, 75, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #c9b88f;
+}
+.acct b {
+  display: block;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}
+.acct .btn {
+  border-color: var(--gold);
+  color: var(--gold);
+  flex: none;
+}
+.acct .btn:hover {
+  background: rgba(212, 168, 75, 0.15);
+}
+.who {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 8px;
+}
+@media (max-width: 900px) {
+  .acct {
+    width: 100%;
+    border-top: 0;
+    padding: 8px 0 0;
+  }
+}
+
+/* ---------- 11. DASHBOARD LINE CHARTS ---------- */
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.charts svg { display: block; }
+.charts .gl { stroke: var(--line); }
+.charts .gt { fill: var(--muted); font-size: 11px; font-family: Montserrat, sans-serif; }
+.charts .ln { fill: none; stroke: var(--copper); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.charts .dot { fill: var(--card); stroke: var(--brown); stroke-width: 2.5; }
+@media (max-width: 900px) {
+  .charts { grid-template-columns: 1fr; }
+}
+
+/* ---------- 12. CHART HOVER ---------- */
+.charts .panel {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.charts .panel:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 30px -12px rgba(107, 52, 20, 0.4);
+}
+.charts .hit { fill: transparent; cursor: pointer; }
+.charts .guide {
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.charts .dot {
+  transition: transform 0.15s, fill 0.15s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.charts .pt:hover .guide { opacity: 1; }
+.charts .pt:hover .dot { transform: scale(1.45); fill: var(--gold); }
+.charts .tip {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.charts .tip rect { fill: var(--ink); stroke: var(--gold); stroke-width: 1; }
+.charts .tip .tl { fill: var(--gold); font-size: 11px; font-family: Montserrat, sans-serif; }
+.charts .tip .tv { fill: #fff3d6; font-size: 14px; font-weight: 700; font-family: Montserrat, sans-serif; }

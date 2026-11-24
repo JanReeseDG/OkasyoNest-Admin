@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OkasyoNest Admin Portal</title>
+    <link rel="icon" type="image/png" href="images/Logo-Website.png">
+
+    <!-- LOGIN GUARD + SIGN OUT
+         Runs first. If nobody is signed in, send the visitor back to the login page.
+         Change LOGIN_URL if your login page has a different file name. -->
+    <script>
+      var SESSION_KEY = "okasyonest_session";
+      var LOGIN_URL = "admin.html"; 
+
+      // Guard: If there is no session, redirect to the login page.
+      (function () {
+        function check() {
+          var ok = false;
+          try {
+            ok = !!sessionStorage.getItem(SESSION_KEY);
+          } catch (e) {}
+          if (!ok) window.location.replace(LOGIN_URL);
+        }
+        check();
+        window.addEventListener("pageshow", check); // also when using the Back button
+      })();
+
+    </script>
+
+    <!-- Fonts (DM Serif Display and Montserrat) and the stylesheet -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <!-- SIDEBAR: logo, menu, signed-in admin, office hours -->
+    <aside>
+      <img class="logo" src="images/okasyonest-logo.png" alt="OkasyoNest Event Venue Reservation" />
+      <div class="sub">ADMIN PORTAL</div>
+      <nav id="nav"></nav>
+
+      <!-- Signed-in admin name and Sign out button -->
+      <div class="acct">
+        <div><small>Signed in as</small><b id="me">Admin</b></div>
+        <button class="btn sm" id="signout" type="button">Sign out</button>
+      </div>
+
+      <div class="who">Bauan Office &amp; Kitchen<br />Open 8:00 AM – 6:00 PM</div>
+    </aside>
+
+    <main id="main"></main>
+    <dialog id="dlg"></dialog>
+    <div id="toast" role="status"></div>
+
+    <!-- All the portal logic -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0"></script>
+    <script src="scripts/dashboard.js"></script>
+
+    
+
+  </body>
+</html>

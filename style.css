@@ -1,0 +1,179 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #2a211c url("images/blurred-bg.jpg") center / cover no-repeat fixed;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Card */
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 22px;
+  border: 1px solid #e3c789;
+  overflow: hidden;
+  background: #f3f1ed;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+
+/* Dark header with logo */
+.card-head {
+  background: #2b211c;
+  text-align: center;
+  padding: 1.5rem 1.25rem 1.25rem;
+}
+.logo {
+  display: block;
+  width: min(210px, 70%);
+  height: auto;
+  margin: 0 auto .9rem;
+}
+.place {
+  margin: 0;
+  color: #e8b64c;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.subtitle {
+  margin: .35rem 0 0;
+  color: #d9d2c9;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+/* Form */
+.card-body { padding: 1.5rem 1.75rem 1.25rem; }
+
+.card-body > label {
+  display: block;
+  margin-bottom: .4rem;
+  color: #94683a;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.05rem;
+  background: #fbf5ea;
+  border: 1px solid #e8d6b4;
+  border-radius: 14px;
+  color: #a8763f;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field:focus-within {
+  border-color: #dc9d38;
+  box-shadow: 0 0 0 3px rgba(220, 157, 56, .25);
+}
+.field.invalid {
+  border-color: #a3321f;
+  box-shadow: 0 0 0 3px rgba(163, 50, 31, .15);
+}
+.field .icon {
+  width: 18px;
+  height: 18px;
+  margin-left: .9rem;
+  flex: none;
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: .8rem .8rem;
+  font: inherit;
+  font-size: .92rem;
+  color: #2b211c;
+  outline: none;
+}
+.field input::placeholder { color: #9a9ca6; }
+
+/* Hide the browser's built-in password reveal / clear buttons (Edge) */
+.field input::-ms-reveal,
+.field input::-ms-clear {
+  display: none;
+}
+
+.eye {
+  border: 0;
+  background: transparent;
+  color: #a8763f;
+  padding: 0 .9rem;
+  height: 100%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.eye svg { width: 18px; height: 18px; }
+.eye[aria-pressed="true"] { color: #2b211c; }
+.eye:focus-visible { outline: 2px solid #dc9d38; outline-offset: -4px; border-radius: 10px; }
+
+/* Sign in button */
+.signin {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .85rem 1rem;
+  border: 0;
+  border-radius: 14px;
+  background: #dc9d38;
+  color: #1c1613;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(220, 157, 56, .3);
+  transition: background .15s, transform .15s;
+}
+.signin:hover { background: #e6aa4a; }
+.signin:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.signin:active { transform: translateY(1px); }
+.signin:focus-visible { outline: 3px solid #1c1613; outline-offset: 3px; }
+.signin svg { width: 16px; height: 16px; }
+
+.error {
+  min-height: 1.2em;
+  margin: .6rem 0 0;
+  text-align: center;
+  color: #a3321f;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.foot {
+  margin: .4rem 0 0;
+  padding-top: .9rem;
+  border-top: 1px solid #ddd5c8;
+  text-align: center;
+  color: #94683a;
+  font-size: .72rem;
+}
+
+@media (max-width: 480px) {
+  .card-body { padding: 1.25rem 1.1rem 1.1rem; }
+}
