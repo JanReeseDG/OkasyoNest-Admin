@@ -5,7 +5,7 @@ const SUPABASE_URL = "https://tfciczhabvklbhnvudup.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_VB_AmsUxHvU9TXLCATw2tg_hDZWmI2S";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// Below are filled from Supabase when the page opens.
+// Filled from Supabase when the page opens.
 
 // Venue halls: key, n = name, loc = barangay, cap = max guests, rate = 5-hour rental (PHP)
 const HALLS = [];
